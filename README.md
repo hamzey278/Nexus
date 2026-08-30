@@ -91,8 +91,6 @@ NEXUS/
 ├── LICENSE                        # MIT License
 ├── docker-compose.yml             # Full-stack containerization (API + Web)
 ├── .env.example                   # Environment variable template
-├── demo/
-│   └── demo-video-link.md         # Demo links and presentation walkthrough script
 ├── apps/
 │   ├── api/                       # FastAPI Backend (Agents, Simulation, Sensitivity, DB)
 │   │   ├── main.py
@@ -116,7 +114,6 @@ NEXUS/
     ├── reproducibility.md         # Clean-room reproduction manual
     ├── security.md                # Threat model & secret scrubbing
     ├── changelog.md               # Improvement log & experiment notes
-    ├── demo-script.md             # 3-minute presentation script
     ├── limitations.md             # System boundaries & governance rules
     └── trajectories/              # Exported agent audit logs
 ```
