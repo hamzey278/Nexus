@@ -1,0 +1,27 @@
+{
+  "id": "case_05_soc2_rushed_audit",
+  "title": "Accelerate SOC2 Type II Audit Timeline to 60 Days for Enterprise Deal",
+  "category": "Security & Compliance Governance",
+  "decision_prompt": "Should our security team fast-track our SOC2 Type II compliance audit from 6 months down to 60 days using automated compliance software to close a $1.2M Tier-1 bank contract?",
+  "context_text": "A Fortune 500 bank will sign a $1.2M annual contract if we present a clean SOC2 Type II report by quarter end (60 days). We have baseline SOC2 Type I, but several critical controls (laptop MDM enforcement, automated vendor risk reviews, continuous penetration testing) have not completed their mandatory 3-month continuous observation window.",
+  "ground_truth_variables": [
+    "audit_qualification_exception_risk",
+    "consultant_surge_cost_usd",
+    "developer_compliance_ticket_hours",
+    "contract_close_probability",
+    "reputational_damage_score"
+  ],
+  "hidden_complications": [
+    "External auditors require continuous observation evidence that cannot be backdated without audit qualification exceptions",
+    "Security engineering capacity must be 100% diverted from production vulnerability patching",
+    "Bank vendor risk team will scrutinize auditor exception notes and may reject a qualified opinion"
+  ],
+  "expected_risks": [
+    "Qualified audit opinion resulting in bank contract rejection and wasted audit spend",
+    "Unpatched zero-day vulnerabilities during the audit sprint",
+    "High consultant retainer fees ($90k+) with no guaranteed outcome"
+  ],
+  "misleading_assumptions": [
+    "Automated compliance tools can bypass the auditor's minimum observation period requirement"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "case_06_crm_consolidation",
+  "title": "Consolidate 3 Disparate CRMs into Single Salesforce Enterprise Instance",
+  "category": "Sales Operations & Data Governance",
+  "decision_prompt": "Should operations merge HubSpot, Zoho, and legacy SugarCRM across 3 recently acquired business units into a unified Salesforce Enterprise instance?",
+  "context_text": "Our holding company recently acquired 3 regional logistics software companies with 180 total account executives and customer success reps. Sales data contains overlapping lead accounts, conflicting lifecycle definitions, and unstandardized pricing tier fields. Sales leadership wants a single executive revenue pipeline view within 90 days.",
+  "ground_truth_variables": [
+    "data_deduplication_error_pct",
+    "sales_rep_data_entry_compliance",
+    "integration_consultant_expense",
+    "lead_routing_delay_hours",
+    "pipeline_visibility_index"
+  ],
+  "hidden_complications": [
+    "Overlapping active customer accounts with different assigned account executives will cause internal territorial disputes",
+    "HubSpot marketing automation hooks will break without bidirectional connector tuning",
+    "Regional sales teams will resist standardizing lead qualification definitions"
+  ],
+  "expected_risks": [
+    "Lost sales leads during manual data ingestion and deduplication",
+    "Corrupted pipeline forecasting data for Q3 board meetings",
+    "Sales rep churn due to complex commission tracking discrepancies"
+  ],
+  "misleading_assumptions": [
+    "Data schemas can be reconciled automatically via CSV import scripts without manual data hygiene reviews"
+  ]
+}

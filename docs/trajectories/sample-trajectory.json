@@ -1,0 +1,58 @@
+[
+  {
+    "id": "traj-01-world-builder",
+    "agent_name": "World Builder",
+    "agent_type": "world_builder",
+    "inputs": {
+      "title": "Migrate from Google Drive to SharePoint",
+      "budget": 150000.0,
+      "timeline_months": 6
+    },
+    "outputs": {
+      "actors_count": 4,
+      "variables_count": 5,
+      "facts_count": 4
+    },
+    "reasoning_summary": "Extracted 4 key actor roles, 5 causal variables with min/max bounds, and separated grounded facts from assumptions.",
+    "evidence_references": ["User decision input", "Provided constraints", "Context statements"],
+    "execution_time_ms": 12,
+    "status": "success",
+    "retry_count": 0
+  },
+  {
+    "id": "traj-02-adversarial",
+    "agent_name": "Adversarial Red Team Agent",
+    "agent_type": "adversarial",
+    "inputs": {
+      "assumptions_count": 3,
+      "specialists_count": 6
+    },
+    "outputs": {
+      "challenges_count": 3,
+      "missing_factors_count": 3
+    },
+    "reasoning_summary": "Formulated 3 targeted challenges, identified permission translation anomalies as a critical missing factor, and established mitigation revisions.",
+    "evidence_references": ["World model assumptions", "Specialist findings"],
+    "execution_time_ms": 8,
+    "status": "success",
+    "retry_count": 0
+  },
+  {
+    "id": "traj-03-verification",
+    "agent_name": "Verification Agent",
+    "agent_type": "verification",
+    "inputs": {
+      "facts_count": 4,
+      "specialist_count": 6
+    },
+    "outputs": {
+      "verified": true,
+      "confidence": 0.88
+    },
+    "reasoning_summary": "Audited grounding against 4 established facts, identified cross-domain dependencies between Operations and Security, and verified consistency.",
+    "evidence_references": ["World model facts", "Specialist findings audit"],
+    "execution_time_ms": 6,
+    "status": "success",
+    "retry_count": 0
+  }
+]

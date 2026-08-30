@@ -1,0 +1,27 @@
+{
+  "id": "case_11_open_core_licensing",
+  "title": "Relicense Open-Source Core Project to BSL / Proprietary Commercial License",
+  "category": "Open Source & Business Model Strategy",
+  "decision_prompt": "Should our developer tools startup transition our Apache 2.0 open-source data pipeline engine to a Business Source License (BSL) to prevent cloud hyper-scalers from selling managed versions?",
+  "context_text": "We have 24,000 GitHub stars and 80,000 monthly active instances. Big cloud vendors are offering hosted versions without contributing code back. Relicensing to BSL will force cloud providers to negotiate commercial OEM licenses. However, 60% of our enterprise sales pipeline originates from organic open-source community adoption.",
+  "ground_truth_variables": [
+    "community_fork_probability",
+    "developer_sentiment_drop_pct",
+    "enterprise_inbound_lead_reduction",
+    "direct_cloud_vendor_oem_revenue",
+    "open_source_contributor_retention"
+  ],
+  "hidden_complications": [
+    "Community maintainers and foundations (Linux Foundation / Apache) will fork the last Apache 2.0 release",
+    "Enterprise procurement departments will place the project on 'restricted license' lists due to BSL non-OSI status",
+    "External code contributors will demand IP clarity or cease contributing pull requests"
+  ],
+  "expected_risks": [
+    "Loss of top-of-funnel inbound organic developer adoption",
+    "Community fork gaining rapid adoption supported by competitor sponsors",
+    "Severe developer backlash and PR crisis in developer forums (Hacker News, Reddit)"
+  ],
+  "misleading_assumptions": [
+    "Developers will remain loyal to the brand regardless of license restrictions"
+  ]
+}

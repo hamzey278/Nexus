@@ -1,0 +1,27 @@
+{
+  "id": "case_07_genai_coding_assistants",
+  "title": "Mandate AI Coding Assistant Subscriptions for 300 Software Developers",
+  "category": "Engineering Productivity & IP Governance",
+  "decision_prompt": "Should VP of Engineering deploy enterprise licenses for AI code completion tools (GitHub Copilot / Cursor) across all 300 developers with a stated goal of boosting sprint velocity by 30%?",
+  "context_text": "We operate in a regulated fintech environment. Developers have requested AI tools. Enterprise licenses cost $360/seat/year ($108k/year total). Security and legal teams are concerned about IP contamination from public codebases, accidental leakage of proprietary trading algorithms via prompt telemetry, and automated injection of insecure dependency packages into code reviews.",
+  "ground_truth_variables": [
+    "developer_pull_request_velocity",
+    "code_review_defect_escape_rate",
+    "telemetry_ip_leakage_risk",
+    "junior_developer_learning_curve",
+    "license_cost_amortization"
+  ],
+  "hidden_complications": [
+    "Pull request volume increases by 35%, but senior developer review bottleneck becomes the new operational constraint",
+    "Generated code contains subtle hallucinated or outdated library syntax requiring senior debugging",
+    "Enterprise compliance requires on-prem proxy filtering or strict no-telemetry retention agreements"
+  ],
+  "expected_risks": [
+    "Vulnerability injection in production financial code",
+    "Legal challenges regarding GPL copyleft license contamination",
+    "Senior developer burnout from high PR review loads"
+  ],
+  "misleading_assumptions": [
+    "Faster line-of-code generation directly translates to higher shipping velocity without QA expansion"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "case_02_cloud_repatriation",
+  "title": "Cloud Repatriation: Migrate High-Throughput Kubernetes Clusters to Co-located Bare Metal",
+  "category": "Infrastructure & Cloud Economics",
+  "decision_prompt": "Should our fast-growing SaaS platform repatriate our core inference and streaming workloads from AWS EKS to leased Equinix colocation hardware to cut $180k/month in cloud compute and egress bills?",
+  "context_text": "Our AWS monthly bill is $240,000, with $140,000 in compute and $40,000 in data egress. Hardware vendors promise an upfront capital lease of $35,000/month with colocation power. However, our SRE team is only 4 engineers who currently rely heavily on managed AWS services (RDS Aurora, CloudWatch, EKS auto-scaling). We have a 99.99% SLA commitment to enterprise customers.",
+  "ground_truth_variables": [
+    "sre_labor_overhead_hours",
+    "hardware_failure_mean_time",
+    "egress_cost_reduction",
+    "sla_breach_penalty_risk",
+    "capex_amortization_rate"
+  ],
+  "hidden_complications": [
+    "Hardware procurement lead times are 14-18 weeks for enterprise NVMe/GPU servers",
+    "4-person SRE team will be consumed by physical rack management and on-call hardware swaps",
+    "Loss of instant auto-scaling for sudden 5x traffic surges during marketing campaigns"
+  ],
+  "expected_risks": [
+    "Customer SLA breach penalties exceeding monthly cloud savings",
+    "SRE burnout and high team turnover",
+    "Disaster recovery synchronization overhead between on-prem and cloud"
+  ],
+  "misleading_assumptions": [
+    "Colocation hosting cost is strictly hardware lease + rack space without factoring dedicated netops headcount"
+  ]
+}

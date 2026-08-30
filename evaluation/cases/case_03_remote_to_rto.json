@@ -1,0 +1,27 @@
+{
+  "id": "case_03_remote_to_rto",
+  "title": "Mandate 4-Day In-Office Return-to-Office (RTO) Policy",
+  "category": "Human Behavior & Organizational Culture",
+  "decision_prompt": "Should executive leadership mandate a strict 4-day/week in-office policy across all 600 tech and operations employees to enhance collaboration and speed up product shipping velocity?",
+  "context_text": "Our leadership believes remote work has created silos and slowed sprint velocity by 25%. We maintain offices in San Francisco and New York. However, 38% of our senior engineers were hired outside commuting distance during our 2021-2023 remote expansion. Glassdoor ratings have already dipped following an initial soft memo, and competitors are offering fully remote contracts.",
+  "ground_truth_variables": [
+    "senior_engineer_attrition_rate",
+    "recruiting_replacement_cost",
+    "office_facility_utilization_cost",
+    "short_term_collaboration_gain",
+    "glassdoor_employer_brand_delta"
+  ],
+  "hidden_complications": [
+    "Key domain knowledge is concentrated in remote staff who cannot relocate",
+    "Replacing senior engineers takes 4.5 months and costs ~150% of annual salary per role",
+    "Office lease expansion is required to accommodate 4-day peak density"
+  ],
+  "expected_risks": [
+    "Sudden resignation of core system architects leading to delayed product releases",
+    "Drop in employee morale leading to 'quiet quitting' and lower Glassdoor ratings",
+    "Litigation risk or severance expense for employees hired with remote contractual clauses"
+  ],
+  "misleading_assumptions": [
+    "Physical presence automatically recovers 25% shipping velocity without addressing broken planning processes"
+  ]
+}

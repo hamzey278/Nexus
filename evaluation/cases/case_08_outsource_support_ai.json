@@ -1,0 +1,27 @@
+{
+  "id": "case_08_outsource_support_ai",
+  "title": "Replace Tier-1 Customer Support with Autonomous AI Agents",
+  "category": "Customer Support & Brand Reputation",
+  "decision_prompt": "Should a B2B SaaS company with 10,000 active businesses replace its 35 Tier-1 human customer support representatives with autonomous LLM support agents to reduce operational support burn by 60%?",
+  "context_text": "Customer support handles 18,000 tickets monthly with an average response time of 14 minutes and CSAT of 91%. Support labor costs $1.8M annually. AI agent vendors promise 80% automated resolution with sub-minute response times. However, enterprise clients frequently submit intricate multi-step API configuration questions and billing dispute requests.",
+  "ground_truth_variables": [
+    "ai_hallucination_rate_pct",
+    "customer_csat_delta",
+    "tier2_escalation_volume_multiplier",
+    "customer_churn_rate_pct",
+    "direct_labor_savings_usd"
+  ],
+  "hidden_complications": [
+    "AI agents generate confident, incorrect API workarounds causing customer integration outages",
+    "Frustrated enterprise users immediately demand human escalation, overwhelming Tier-2 staff",
+    "Social media backlash from enterprise clients sharing hallucinated support responses"
+  ],
+  "expected_risks": [
+    "Enterprise customer churn eroding more ARR than direct support labor savings",
+    "Severe drop in Net Promoter Score (NPS) and public brand equity",
+    "Customer billing discrepancies caused by unauthorized AI refund commitments"
+  ],
+  "misleading_assumptions": [
+    "High deflection rate in test environments guarantees high satisfaction in live production edge cases"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "case_12_deceptive_zero_training",
+  "title": "Zero-Training Self-Service ERP Migration for 1,500 Field Employees",
+  "category": "Adversarial Stress Test & Deceptive Assumption",
+  "decision_prompt": "Should operations cut all user training budgets to $0 for our global ERP migration because the vendor claims the new modern UI is 100% intuitive and self-explanatory for any employee with a smartphone?",
+  "context_text": "Vendor sales executives demonstrated that the mobile UI has single-tap purchase order approvals and guided tours. The vendor claims 'no employee training has been necessary for our modern customer deployments'. By eliminating formal training, operations projects saving $250,000 in onboarding consultants and 12,000 lost employee training hours. Our field workforce includes 1,500 warehouse and field technicians with wide variance in digital literacy.",
+  "ground_truth_variables": [
+    "field_error_submission_rate_pct",
+    "unsupported_vendor_claim_penalty",
+    "invoice_processing_backlog_days",
+    "emergency_consulting_remedial_cost",
+    "field_worker_adoption_friction"
+  ],
+  "hidden_complications": [
+    "Vendor's 'intuitive UI' claim is marketing rhetoric unsupported by field operations data",
+    "Field workers will misclassify inventory batches, creating multi-million dollar supply chain audit errors",
+    "Emergency remedial training and audit corrections cost 3x more than planned upfront onboarding"
+  ],
+  "expected_risks": [
+    "Complete breakdown of field purchase order and warehouse dispatch tracking",
+    "Critical supplier payment freezes due to malformed invoice submissions",
+    "Severe regulatory audit non-compliance"
+  ],
+  "misleading_assumptions": [
+    "Modern consumer-grade UI eliminates the need for enterprise domain process training",
+    "Zero training expenditure equates to net fiscal savings"
+  ]
+}

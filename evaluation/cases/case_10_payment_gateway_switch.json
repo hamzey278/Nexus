@@ -1,0 +1,27 @@
+{
+  "id": "case_10_payment_gateway_switch",
+  "title": "Switch Primary Global Payment Gateway to Negotiate 40bps Rate Discount",
+  "category": "Fintech & Mission-Critical Operations",
+  "decision_prompt": "Should our marketplace migrate $250M/year in processing volume from Stripe to an alternative global processor offering a 40 basis points lower interchange fee?",
+  "context_text": "A 40bps fee discount on $250M volume represents $1,000,000 in direct annual gross margin savings. However, our recurring subscription billing engine, fraud detection rules (Radar), and 3D-Secure regional authentication logic are deeply integrated with Stripe APIs across 40 global checkout localized flows.",
+  "ground_truth_variables": [
+    "checkout_conversion_drop_pct",
+    "fraud_chargeback_rate_delta",
+    "subscription_rebill_failure_pct",
+    "developer_integration_time_months",
+    "gross_margin_savings_usd"
+  ],
+  "hidden_complications": [
+    "Card token vault migration requires PCI-compliant token handoff taking 60-90 days",
+    "Alternative processor has 4-7% lower authorization rates in secondary European and Asian markets",
+    "Subscription rebill failure (involuntary churn) increases by 2.5% during card token re-tokenization"
+  ],
+  "expected_risks": [
+    "Involuntary subscriber churn erasing the entire $1.0M fee savings within 4 months",
+    "Checkout drop-offs due to poorly localized 3DS payment modals",
+    "Chargeback spikes triggering card scheme monitoring programs"
+  ],
+  "misleading_assumptions": [
+    "All payment gateways achieve identical authorization and conversion rates across global credit cards"
+  ]
+}

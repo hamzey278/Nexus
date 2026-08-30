@@ -1,0 +1,27 @@
+{
+  "id": "case_04_monolith_to_microservices",
+  "title": "Deconstruct Core Monolith into Microservices Under Feature Crunch",
+  "category": "Software Architecture & Tech Debt",
+  "decision_prompt": "Should engineering execute a multi-team initiative to decouple our legacy Django monolithic backend into 12 Go/gRPC microservices while simultaneously delivering our Q3 product roadmap?",
+  "context_text": "Deployment queues on the monolith take 45 minutes and blocker regressions happen once every two weeks. Management wants faster independent team deployments. The engineering team has 40 developers, but only 4 have deep distributed systems and Kubernetes service mesh experience. Q3 product roadmap commitments to enterprise clients cannot slip without contractual financial penalties.",
+  "ground_truth_variables": [
+    "distributed_tracing_overhead",
+    "feature_delivery_delay_weeks",
+    "inter_service_network_latency",
+    "developer_cognitive_load_index",
+    "incident_mttr_increase"
+  ],
+  "hidden_complications": [
+    "Distributed transaction integrity and saga orchestration overhead",
+    "Dual-writing data between monolithic Postgres and domain microservice databases",
+    "Developer onboarding friction managing 12 repositories instead of 1"
+  ],
+  "expected_risks": [
+    "Roadmap delivery freeze causing enterprise client penalty clauses",
+    "Cascading network timeouts across unoptimized gRPC call chains",
+    "Debugging MTTR spiking from 30 minutes to 4 hours"
+  ],
+  "misleading_assumptions": [
+    "Microservices reduce complexity without factoring organizational Conway's law alignment"
+  ]
+}

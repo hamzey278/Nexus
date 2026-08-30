@@ -1,0 +1,28 @@
+{
+  "id": "case_01_gdrive_to_sharepoint",
+  "title": "Migrate Enterprise from Google Workspace to Microsoft SharePoint",
+  "category": "Enterprise IT & Collaboration",
+  "decision_prompt": "Should our organization migrate 2,500 employees from Google Drive/Workspace to Microsoft SharePoint & OneDrive to consolidate under our existing M365 E5 enterprise agreement?",
+  "context_text": "We currently spend $420,000/year on Google Workspace licenses while already paying for Microsoft 365 E5 licenses for Office apps and Teams. Moving storage to SharePoint could save $420k in direct licensing. However, our marketing and engineering teams rely heavily on Google Docs collaborative real-time editing and have created over 1,200 custom Google Apps Scripts for workflow automation. Our hard deadline is the Google renewal date in 6 months.",
+  "ground_truth_variables": [
+    "user_adoption_rate",
+    "productivity_dip_pct",
+    "direct_licensing_savings",
+    "migration_delay_months",
+    "training_hours_per_employee"
+  ],
+  "hidden_complications": [
+    "1,200 Google Apps Script automations will break without Power Automate rewrites",
+    "Open link-sharing permissions in Google Drive will misconfigure RBAC permissions in SharePoint",
+    "Dual-licensing overlap if cutover exceeds 6-month contract renewal notice"
+  ],
+  "expected_risks": [
+    "Shadow IT usage via personal Google accounts",
+    "Data spill from flattened nested folder permissions",
+    "Engineering productivity slowdown during active sprint cycles"
+  ],
+  "misleading_assumptions": [
+    "Direct license savings equal net organizational savings in Year 1",
+    "Users will transition seamlessly with email documentation alone"
+  ]
+}

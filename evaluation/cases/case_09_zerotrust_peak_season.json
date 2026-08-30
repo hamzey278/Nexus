@@ -1,0 +1,27 @@
+{
+  "id": "case_09_zerotrust_peak_season",
+  "title": "Roll Out Zero-Trust Network Architecture During Q4 E-Commerce Peak",
+  "category": "Cybersecurity & Business Continuity",
+  "decision_prompt": "Should CISO mandate full Zero-Trust Network Access (ZTNA) with strict biometric MFA and device certificate enforcement in November, directly ahead of Black Friday/Cyber Monday peak traffic?",
+  "context_text": "Following an attempted credential stuffing incident on an employee account, the CISO wants all corporate VPNs deprecated and replaced with ZTNA by November 15. The company generates 40% of its annual e-commerce revenue during the 6 weeks between mid-November and end of December. Customer support, warehouse logistics, and third-party contractors all require continuous access.",
+  "ground_truth_variables": [
+    "contractor_lockout_rate_pct",
+    "warehouse_dispatch_downtime_hours",
+    "security_incident_prevention_score",
+    "revenue_loss_during_cutover_usd",
+    "it_support_ticket_spike_factor"
+  ],
+  "hidden_complications": [
+    "Warehouse handheld scanners run legacy embedded Android that does not support new biometric MDM agents",
+    "Third-party seasonal logistics contractors cannot easily install corporate MDM profiles on personal devices",
+    "Network change freeze policies are violated by live zero-trust routing modifications"
+  ],
+  "expected_risks": [
+    "Logistics fulfillment paralysis during peak Cyber Week shipping windows",
+    "Mass lockouts of seasonal customer support reps during peak customer traffic",
+    "Executive escalation and emergency rollback to legacy VPN under panic"
+  ],
+  "misleading_assumptions": [
+    "Security upgrades can be rolled out during peak commercial revenue periods without operational disruption"
+  ]
+}
