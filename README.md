@@ -56,7 +56,7 @@ When initial user context is excessively sparse or omits critical organizational
 
 ```bash
 # 1. Clone repo
-git clone https://github.com/hamzey278/SOFQ.git nexus
+git clone https://github.com/hamzey278/Nexus.git nexus
 cd nexus
 
 # 2. Run with Docker Compose
