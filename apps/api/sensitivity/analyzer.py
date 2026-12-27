@@ -30,12 +30,18 @@ class SensitivityAnalyzer:
 
         for var in world_model.variables:
             baseline = var.base_val
-            low = var.min_val if var.min_val != baseline else baseline * 0.75
-            high = var.max_val if var.max_val != baseline else baseline * 1.25
+            low = var.min_val if var.min_val != baseline else baseline - abs(baseline) * 0.25
+            high = var.max_val if var.max_val != baseline else baseline + abs(baseline) * 0.25
 
             # Calculate influence delta
             # Specific variable transfer impact formulas
-            if "adoption" in var.name.lower():
+            if "friction" in var.name.lower():
+                # Inverse of adoption: more friction raises cost and lowers productivity
+                low_cost_delta = -(baseline - low) * 650.0
+                high_cost_delta = (high - baseline) * 850.0
+                low_prod_delta = (baseline - low) * 0.35
+                high_prod_delta = -(high - baseline) * 0.45
+            elif "adoption" in var.name.lower():
                 low_cost_delta = (baseline - low) * 850.0
                 high_cost_delta = (baseline - high) * 650.0
                 low_prod_delta = (low - baseline) * 0.45
@@ -62,6 +68,13 @@ class SensitivityAnalyzer:
                 high_cost_delta = (high - baseline) * (base_cost * 0.20 / delta_range)
                 low_prod_delta = -(baseline - low) * (10.0 / delta_range)
                 high_prod_delta = (high - baseline) * (10.0 / delta_range)
+
+                # Purely financial variables do not move productivity
+                if "saving" in var.name.lower():
+                    low_cost_delta, high_cost_delta = -low_cost_delta, -high_cost_delta
+                    low_prod_delta = high_prod_delta = 0.0
+                elif "cost" in var.name.lower():
+                    low_prod_delta = high_prod_delta = 0.0
 
             # Outcome percentage changes
             low_outcome_change_pct = round(((low_prod_delta * 1000.0 - low_cost_delta) / abs(base_composite_outcome)) * 100.0, 2)

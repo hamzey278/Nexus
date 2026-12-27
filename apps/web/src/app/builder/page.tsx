@@ -123,7 +123,7 @@ export default function DecisionBuilderPage() {
       await simulateDecision(newDec.id, seed);
 
       // 3. Navigate to analysis view
-      router.push(`/analysis/${newDec.id}`);
+      router.push(`/analysis/${newDec.id}?seed=${seed}`);
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to execute simulation pipeline.");

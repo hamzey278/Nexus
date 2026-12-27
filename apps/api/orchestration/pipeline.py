@@ -1,7 +1,7 @@
 import logging
 from typing import Dict, Any, List, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from apps.api.schemas.decision import (
     DecisionCreate, DecisionResponse, WorldModelSchema, AgentSelectorOutput,
@@ -21,7 +21,7 @@ from apps.api.sensitivity.analyzer import SensitivityAnalyzer
 from apps.api.trajectory.store import trajectory_store
 from apps.api.models.decision import (
     Decision, WorldModel, SpecialistOutput, Scenario, SimulationRun,
-    SensitivityResult, VerificationResult
+    SensitivityResult, VerificationResult, AgentRun
 )
 
 logger = logging.getLogger("nexus.orchestration")
@@ -60,7 +60,8 @@ class NexusPipelineOrchestrator:
             context=decision_record.context,
             constraints=decision_record.constraints or [],
             budget=decision_record.budget,
-            timeline=decision_record.timeline_months
+            timeline=decision_record.timeline_months,
+            objective=decision_record.objective
         )
         t_wb = trajectory_store.record_execution(wb_ctx)
         trajectories.append(t_wb)
@@ -187,6 +188,7 @@ class NexusPipelineOrchestrator:
                 simulation_runs=simulation_runs,
                 sensitivity_output=sensitivity_output,
                 verification_output=verification_output,
+                verification_iteration=iteration,
                 trajectories=trajectories
             )
 
@@ -214,9 +216,20 @@ class NexusPipelineOrchestrator:
         simulation_runs: List[SimulationRunSchema],
         sensitivity_output: SensitivityAnalysisOutput,
         verification_output: VerificationOutput,
+        verification_iteration: int,
         trajectories: List[AgentTrajectoryEntry]
     ):
         try:
+            # Serialize concurrent runs of the same decision (no-op on SQLite)
+            await db.execute(select(Decision.id).where(Decision.id == decision.id).with_for_update())
+
+            # Re-simulating replaces the previous analysis
+            for model in (
+                WorldModel, SpecialistOutput, Scenario, SimulationRun,
+                SensitivityResult, VerificationResult, AgentRun
+            ):
+                await db.execute(delete(model).where(model.decision_id == decision.id))
+
             # Update decision status
             decision.status = "completed"
             db.add(decision)
@@ -310,7 +323,7 @@ class NexusPipelineOrchestrator:
             # Persist verification
             db_ver = VerificationResult(
                 decision_id=decision.id,
-                iteration=1,
+                iteration=verification_iteration,
                 verified=verification_output.verified,
                 confidence_score=verification_output.confidence,
                 issues_detected=[i.model_dump() for i in verification_output.issues],
@@ -327,7 +340,8 @@ class NexusPipelineOrchestrator:
 
             await db.commit()
         except Exception as e:
-            logger.error(f"Error persisting pipeline execution to database: {e}")
             await db.rollback()
+            logger.error(f"Error persisting pipeline execution to database: {e}")
+            raise
 
 orchestrator = NexusPipelineOrchestrator()

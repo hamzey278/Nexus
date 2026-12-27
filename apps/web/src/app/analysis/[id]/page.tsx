@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import {
   Compass,
   Layers,
@@ -55,7 +55,7 @@ import { formatCurrency, formatPercent } from "@/lib/utils";
 
 export default function AnalysisWorkspacePage() {
   const params = useParams();
-  const router = useRouter();
+  const searchParams = useSearchParams();
   const decisionId = params?.id as string;
 
   const [activeTab, setActiveTab] = useState<
@@ -65,7 +65,10 @@ export default function AnalysisWorkspacePage() {
   const [data, setData] = useState<FullSimulationResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [seed, setSeed] = useState(42);
+  const [seed, setSeed] = useState(() => {
+    const requested = parseInt(searchParams.get("seed") ?? "", 10);
+    return Number.isNaN(requested) ? 42 : requested;
+  });
   const [isReSimulating, setIsReSimulating] = useState(false);
 
   // Human sign-off checklist state in final report
@@ -74,6 +77,7 @@ export default function AnalysisWorkspacePage() {
     adversarialChallengesNoted: false,
     humanAuthorityAcknowledged: false
   });
+  const [signedOff, setSignedOff] = useState(false);
 
   const loadSimulation = async (targetSeed: number = 42) => {
     try {
@@ -81,6 +85,13 @@ export default function AnalysisWorkspacePage() {
       setError(null);
       const res = await simulateDecision(decisionId, targetSeed);
       setData(res);
+      // A new analysis needs a new human review
+      setSignOffChecked({
+        assumptionsReviewed: false,
+        adversarialChallengesNoted: false,
+        humanAuthorityAcknowledged: false
+      });
+      setSignedOff(false);
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to load decision simulation.");
@@ -129,53 +140,25 @@ export default function AnalysisWorkspacePage() {
   const { decision, world_model, specialist_outputs, scenarios, adversarial_review, simulation_runs, sensitivity_analysis, verification, report, trajectories } = data;
 
   // Format milestone data for Recharts
-  const milestoneChartData = [
-    {
-      month: "M0",
-      Optimistic_Cost: 0,
-      Expected_Cost: 0,
-      Adverse_Cost: 0,
-      Optimistic_Prod: 100,
-      Expected_Prod: 100,
-      Adverse_Prod: 100
-    },
-    {
-      month: "M1",
-      Optimistic_Cost: 22,
-      Expected_Cost: 28,
-      Adverse_Cost: 35,
-      Optimistic_Prod: 92,
-      Expected_Prod: 82,
-      Adverse_Prod: 72
-    },
-    {
-      month: "M3",
-      Optimistic_Cost: 48,
-      Expected_Cost: 56,
-      Adverse_Cost: 72,
-      Optimistic_Prod: 96,
-      Expected_Prod: 86,
-      Adverse_Prod: 65
-    },
-    {
-      month: "M6",
-      Optimistic_Cost: 62,
-      Expected_Cost: 78,
-      Adverse_Cost: 110,
-      Optimistic_Prod: 102,
-      Expected_Prod: 95,
-      Adverse_Prod: 70
-    },
-    {
-      month: "M12",
-      Optimistic_Cost: 68,
-      Expected_Cost: 84,
-      Adverse_Cost: 145,
-      Optimistic_Prod: 108,
-      Expected_Prod: 103,
-      Adverse_Prod: 82
-    }
+  const milestonesFor = (scenario: string) =>
+    simulation_runs.find((r) => r.scenario === scenario)?.timeline_milestones ?? [];
+  const chartSeries = [
+    { key: "Optimistic", milestones: milestonesFor("optimistic") },
+    { key: "Expected", milestones: milestonesFor("expected") },
+    { key: "Adverse", milestones: milestonesFor("adverse") }
   ];
+  const chartMonths = Array.from(
+    new Set(chartSeries.flatMap((s) => s.milestones.map((m) => m.month)))
+  ).sort((a, b) => a - b);
+  const milestoneChartData = [0, ...chartMonths].map((month) => {
+    const point: Record<string, string | number | undefined> = { month: `M${month}` };
+    chartSeries.forEach(({ key, milestones }) => {
+      const milestone = milestones.find((m) => m.month === month);
+      point[`${key}_Cost`] = month === 0 ? 0 : milestone && milestone.cumulative_cost_usd / 1000;
+      point[`${key}_Prod`] = month === 0 ? 100 : milestone?.productivity_index;
+    });
+    return point;
+  });
 
   // Sensitivity Bar chart data
   const sensitivityChartData = sensitivity_analysis.results.map((item) => ({
@@ -425,7 +408,7 @@ export default function AnalysisWorkspacePage() {
                   <li key={assump.id} className="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 space-y-1">
                     <div className="flex items-center justify-between text-[10px] text-amber-400">
                       <span>{assump.id}</span>
-                      <span>Confidence: {assump.confidence * 100}%</span>
+                      <span>Confidence: {Math.round(assump.confidence * 100)}%</span>
                     </div>
                     <p>{assump.text}</p>
                   </li>
@@ -439,6 +422,11 @@ export default function AnalysisWorkspacePage() {
                 Identified Unknowns ({world_model.unknowns.length + world_model.uncertainties.length})
               </div>
               <ul className="space-y-2 text-xs text-slate-300">
+                {world_model.unknowns.map((unknown, idx) => (
+                  <li key={`unknown-${idx}`} className="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80">
+                    {unknown}
+                  </li>
+                ))}
                 {world_model.uncertainties.map((unc) => (
                   <li key={unc.id} className="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 space-y-1">
                     <div className="text-[10px] text-purple-400 font-semibold">{unc.id}</div>
@@ -755,7 +743,7 @@ export default function AnalysisWorkspacePage() {
             <div className="border-b border-slate-800 pb-4 space-y-2">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  Verified Executive Intelligence Report
+                  {verification.verified ? "Verified" : "Unverified"} Executive Intelligence Report
                 </span>
                 <span className="text-xs text-slate-400">Verification Confidence: {Math.round(verification.confidence * 100)}%</span>
               </div>
@@ -845,7 +833,9 @@ export default function AnalysisWorkspacePage() {
 
               <div className="pt-2">
                 <button
+                  onClick={() => setSignedOff(true)}
                   disabled={
+                    signedOff ||
                     !signOffChecked.assumptionsReviewed ||
                     !signOffChecked.adversarialChallengesNoted ||
                     !signOffChecked.humanAuthorityAcknowledged
@@ -853,7 +843,7 @@ export default function AnalysisWorkspacePage() {
                   className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-semibold text-xs transition-colors flex items-center gap-2"
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  Sign Off Decision Analysis
+                  {signedOff ? "Analysis Signed Off (this session)" : "Sign Off Decision Analysis"}
                 </button>
               </div>
             </div>

@@ -9,8 +9,8 @@ services:
       - "8000:8000"
     environment:
       - ENVIRONMENT=production
-      - DATABASE_URL=sqlite+aiosqlite:///./nexus.db
-      - SYNC_DATABASE_URL=sqlite:///./nexus.db
+      - DATABASE_URL=sqlite+aiosqlite:///./data/nexus.db
+      - SYNC_DATABASE_URL=sqlite:///./data/nexus.db
       - DEFAULT_LLM_PROVIDER=deterministic_mock
     volumes:
       - nexus_data:/app/data
@@ -19,10 +19,11 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+      args:
+        # Inlined into the browser bundle at build time
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
     ports:
       - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000/api
     depends_on:
       - api
 

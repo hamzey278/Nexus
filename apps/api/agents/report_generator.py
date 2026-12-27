@@ -85,7 +85,7 @@ CRITICAL TONE & GOVERNANCE RULES:
         )
 
         uncertainties = [
-            f"Uncertainty U-01: {u.text} (Impact: {u.impact})" for u in world_model.uncertainties
+            f"Uncertainty {u.id}: {u.text} (Impact: {u.impact})" for u in world_model.uncertainties
         ] + [
             "Cognitive friction and shadow-IT adoption if departmental change champions are not actively engaged",
             "SaaS OAuth integration continuity during bulk file migration"

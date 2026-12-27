@@ -126,7 +126,10 @@ export default function EvaluationLabPage() {
 
           {/* 4 Metric Delta Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {summary.comparative_metrics.map((m, idx) => (
+            {summary.comparative_metrics.map((m, idx) => {
+              // Count metrics (e.g. unsupported claims) are not percentages
+              const unit = m.metric_name.includes("(%)") ? "%" : "";
+              return (
               <div key={idx} className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 space-y-2">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
                   {m.metric_name}
@@ -136,7 +139,7 @@ export default function EvaluationLabPage() {
                   <div className="space-y-0.5">
                     <div className="text-xs text-slate-500">NEXUS vs Baseline</div>
                     <div className="text-xl font-extrabold text-white">
-                      {m.nexus_score}% <span className="text-xs font-normal text-slate-400">vs {m.baseline_score}%</span>
+                      {m.nexus_score}{unit} <span className="text-xs font-normal text-slate-400">vs {m.baseline_score}{unit}</span>
                     </div>
                   </div>
 
@@ -153,7 +156,8 @@ export default function EvaluationLabPage() {
 
                 <p className="text-[11px] text-slate-400 pt-1 leading-snug">{m.description}</p>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Case by Case Breakdown Table */}

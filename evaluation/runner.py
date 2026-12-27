@@ -15,8 +15,10 @@ from apps.api.schemas.evaluation import (
     FullEvaluationSummary, EvaluationCaseResult, MetricComparison
 )
 
+EVALUATION_DIR = os.path.dirname(os.path.abspath(__file__))
+
 class EvaluationRunner:
-    def __init__(self, cases_dir: str = "evaluation/cases", results_dir: str = "evaluation/results"):
+    def __init__(self, cases_dir: str = os.path.join(EVALUATION_DIR, "cases"), results_dir: str = os.path.join(EVALUATION_DIR, "results")):
         self.cases_dir = cases_dir
         self.results_dir = results_dir
         os.makedirs(self.results_dir, exist_ok=True)
@@ -31,6 +33,8 @@ class EvaluationRunner:
 
     async def run_evaluation(self) -> FullEvaluationSummary:
         cases = self.load_cases()
+        if not cases:
+            raise FileNotFoundError(f"No benchmark cases found in {self.cases_dir}")
         case_results: List[EvaluationCaseResult] = []
 
         total_nexus_cov = 0.0

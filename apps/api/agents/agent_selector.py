@@ -1,3 +1,4 @@
+import re
 from typing import List
 from apps.api.agents.base import BaseAgent, AgentExecutionContext
 from apps.api.schemas.decision import WorldModelSchema, AgentSelectorOutput, SelectedAgent
@@ -47,6 +48,11 @@ Explain why each specialist was selected.
         )
         return selected, ctx
 
+    @staticmethod
+    def _mentions(text: str, keywords: List[str]) -> bool:
+        """Matches keywords at the start of a word, so 'api' does not match 'rapid'."""
+        return re.search(rf"\b(?:{'|'.join(keywords)})", text.replace("_", " ")) is not None
+
     def _deterministic_fallback(self, world_model: WorldModelSchema) -> tuple[AgentSelectorOutput, str, List[str]]:
         text = f"{world_model.decision} {world_model.objective} {' '.join(world_model.constraints)} {' '.join([v.name for v in world_model.variables])}".lower()
         
@@ -65,14 +71,14 @@ Explain why each specialist was selected.
         ))
 
         # Human Behavior is selected if staff adoption, training, resistance, or culture is affected
-        if any(w in text for w in ["user", "employee", "team", "staff", "adoption", "training", "culture", "resistance", "human", "remote", "drive", "sharepoint"]):
+        if self._mentions(text, ["user", "employee", "team", "staff", "adoption", "training", "culture", "resistance", "human", "remote", "drive", "sharepoint"]):
             selected.append(SelectedAgent(
                 agent="human_behavior",
                 reason="Adoption curves, employee friction, cognitive switching costs, and behavioral inertia will significantly influence final outcomes."
             ))
 
         # Security is selected if access permissions, compliance, data, cloud, or files are involved
-        if any(w in text for w in ["security", "permission", "compliance", "data", "cloud", "sharepoint", "drive", "access", "soc2", "governance", "leak"]):
+        if self._mentions(text, ["security", "permission", "compliance", "data", "cloud", "sharepoint", "drive", "access", "soc2", "governance", "leak"]):
             selected.append(SelectedAgent(
                 agent="security",
                 reason="Data governance, permission mapping discrepancies, access boundaries, and regulatory compliance standards must be evaluated."
@@ -85,7 +91,7 @@ Explain why each specialist was selected.
         ))
 
         # Infrastructure is selected if servers, sync, cloud storage, bandwidth, latency, or microservices are involved
-        if any(w in text for w in ["infra", "sync", "storage", "cloud", "bandwidth", "drive", "sharepoint", "api", "microservice", "latency", "network"]):
+        if self._mentions(text, ["infra", "sync", "storage", "cloud", "bandwidth", "drive", "sharepoint", "api", "microservice", "latency", "network"]):
             selected.append(SelectedAgent(
                 agent="infrastructure",
                 reason="Storage limits, synchronization throughput, legacy system integrations, and network bandwidth constraints are critical."

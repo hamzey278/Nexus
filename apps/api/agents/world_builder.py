@@ -10,14 +10,15 @@ class WorldBuilderAgent(BaseAgent):
     def __init__(self):
         super().__init__(name="World Builder", agent_type="world_builder")
 
-    async def execute(self, decision_id: str, title: str, description: str, context: str, constraints: List[str], budget: float = None, timeline: int = None) -> tuple[WorldModelSchema, AgentExecutionContext]:
+    async def execute(self, decision_id: str, title: str, description: str, context: str, constraints: List[str], budget: float = None, timeline: int = None, objective: str = None) -> tuple[WorldModelSchema, AgentExecutionContext]:
         inputs = {
             "title": title,
             "description": description,
             "context": context,
             "constraints": constraints,
             "budget": budget,
-            "timeline": timeline
+            "timeline": timeline,
+            "objective": objective
         }
         ctx = self.create_context(decision_id, inputs)
 
@@ -25,6 +26,7 @@ class WorldBuilderAgent(BaseAgent):
 Analyze this organizational decision and extract a strict structured world model.
 Title: {title}
 Description: {description}
+Objective: {objective}
 Context: {context}
 Constraints: {constraints}
 Budget: {budget}
@@ -42,7 +44,7 @@ CRITICAL RULES:
             system_prompt,
             WorldModelSchema,
             self._deterministic_fallback,
-            title, description, context, constraints, budget, timeline
+            title, description, context, constraints, budget, timeline, objective
         )
 
         self.finish_context(
@@ -54,7 +56,7 @@ CRITICAL RULES:
         )
         return world_model, ctx
 
-    def _deterministic_fallback(self, title: str, description: str, context: str, constraints: List[str], budget: float = None, timeline: int = None) -> tuple[WorldModelSchema, str, List[str]]:
+    def _deterministic_fallback(self, title: str, description: str, context: str, constraints: List[str], budget: float = None, timeline: int = None, objective: str = None) -> tuple[WorldModelSchema, str, List[str]]:
         combined_text = f"{title} {description} {context}".lower()
 
         # Extract explicit facts vs assumptions vs unknowns
@@ -62,7 +64,7 @@ CRITICAL RULES:
         assumptions = []
         unknowns = []
 
-        if budget:
+        if budget is not None:
             facts.append(f"Budget ceiling is explicitly set to ${budget:,.2f}")
         else:
             unknowns.append("Total financial budget limit is unspecified")
@@ -94,7 +96,7 @@ CRITICAL RULES:
             ]
             resources = [
                 ResourceModel(name="Existing Document Repositories", type="Data Asset", amount="10-50 TB", constraint="Active read/write during migration"),
-                ResourceModel(name="Enterprise Software Licenses", type="Financial", amount=f"${budget:,.0f}" if budget else "O365 / Google Workspace Bundles"),
+                ResourceModel(name="Enterprise Software Licenses", type="Financial", amount=f"${budget:,.0f}" if budget is not None else "O365 / Google Workspace Bundles"),
                 ResourceModel(name="IT Engineering Capacity", type="Human Resource", amount="2-4 Dedicated Engineers", constraint="Shared with ongoing operations")
             ]
             variables = [
@@ -132,7 +134,7 @@ CRITICAL RULES:
                 ActorModel(name="Finance & Compliance Officers", role="Governance Overseers", incentive="Fiscal discipline, regulatory adherence, and risk mitigation")
             ]
             resources = [
-                ResourceModel(name="Budgetary Allocation", type="Financial", amount=f"${budget:,.0f}" if budget else "Operational Budget", constraint="Quarterly allocation"),
+                ResourceModel(name="Budgetary Allocation", type="Financial", amount=f"${budget:,.0f}" if budget is not None else "Operational Budget", constraint="Quarterly allocation"),
                 ResourceModel(name="Operational Bandwidth", type="Labor", amount="Staff Hours", constraint="Competing project priorities")
             ]
             variables = [
@@ -158,16 +160,16 @@ CRITICAL RULES:
             ]
 
         # Extract sentences from context as grounded facts or assumptions
-        context_sentences = [s.strip() for s in re.split(r'[.\n]', context) if len(s.strip()) > 15]
+        context_sentences = [s.strip().rstrip('.') for s in re.split(r'(?<=[.!?])\s+|\n+', context) if len(s.strip()) > 15]
         for s in context_sentences[:5]:
-            if any(w in s.lower() for w in ["currently", "has", "we have", "our team", "is using", "budget is", "timeline is"]):
+            if re.search(r"\b(?:currently|has|we have|our team|is using|budget is|timeline is)\b", s.lower()):
                 facts.append(f"Grounded Context: {s}")
             else:
                 assumptions.append(AssumptionModel(id=f"A-CTX-{len(assumptions)+1}", text=s, confidence=0.60, source="User contextual statement"))
 
         world_model = WorldModelSchema(
             decision=description,
-            objective=title,
+            objective=objective or title,
             actors=actors,
             resources=resources,
             constraints=constraints or ["Standard organizational governance limits"],

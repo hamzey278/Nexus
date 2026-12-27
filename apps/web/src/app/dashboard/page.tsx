@@ -34,6 +34,7 @@ export default function DashboardPage() {
         setDecisions(data);
       } catch (err: any) {
         console.error(err);
+        setError("Could not reach the NEXUS API. Showing the sample decision only.");
         // Fallback default list if API is starting up
         setDecisions([
           {
@@ -45,7 +46,7 @@ export default function DashboardPage() {
             constraints: ["HIPAA & SOC2 compliant", "Zero unscheduled daytime downtime"],
             budget: 150000,
             timeline_months: 6,
-            status: "completed",
+            status: "pending",
             created_at: new Date().toISOString()
           }
         ]);
@@ -77,6 +78,13 @@ export default function DashboardPage() {
           New Decision Simulation
         </Link>
       </div>
+
+      {error && (
+        <div className="bg-amber-500/10 border border-amber-500/20 text-amber-300 p-4 rounded-lg text-xs flex items-center gap-2">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
 
       {/* Metrics Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -178,8 +186,8 @@ export default function DashboardPage() {
                 </div>
                 <p className="text-xs text-slate-300 line-clamp-2">{dec.description}</p>
                 <div className="flex items-center gap-4 text-[11px] text-slate-400 pt-1">
-                  {dec.budget && <span>Budget: {formatCurrency(dec.budget)}</span>}
-                  {dec.timeline_months && <span>Timeline: {dec.timeline_months} mo</span>}
+                  {dec.budget != null && <span>Budget: {formatCurrency(dec.budget)}</span>}
+                  {dec.timeline_months != null && <span>Timeline: {dec.timeline_months} mo</span>}
                   {dec.constraints && dec.constraints.length > 0 && (
                     <span>{dec.constraints.length} constraints</span>
                   )}

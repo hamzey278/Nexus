@@ -16,7 +16,7 @@ async def run_evaluation_suite():
 @router.get("/results", response_model=FullEvaluationSummary)
 async def get_evaluation_results():
     """Retrieves the latest benchmark results comparing NEXUS against Single-Prompt Baseline."""
-    results_path = os.path.join("evaluation", "results", "evaluation_run_latest.json")
+    results_path = os.path.join(evaluation_runner.results_dir, "evaluation_run_latest.json")
     if not os.path.exists(results_path):
         # Auto-run if not yet generated
         summary = await evaluation_runner.run_evaluation()

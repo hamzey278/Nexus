@@ -1,5 +1,6 @@
 import random
 import math
+import statistics
 from typing import Dict, Any, List
 from apps.api.schemas.decision import (
     SimulationRunSchema, SimulationMilestone, SimulationOutcomeDistribution,
@@ -119,7 +120,7 @@ class SimulationEngine:
         sorted_s = sorted(samples)
         n = len(sorted_s)
         mean_val = sum(sorted_s) / n
-        median_val = sorted_s[n // 2]
+        median_val = statistics.median(sorted_s)
         p10_val = sorted_s[int(n * 0.10)]
         p90_val = sorted_s[int(n * 0.90)]
         min_val = sorted_s[0]

@@ -8,7 +8,7 @@ Follow these exact steps to reproduce the entire NEXUS platform from a fresh clo
 
 ```bash
 # Clone and enter repo
-git clone https://github.com/hamzey278/SOFQ.git nexus
+git clone https://github.com/hamzey278/Nexus.git nexus
 cd nexus
 
 # Launch full stack (FastAPI Backend + Next.js Frontend + SQLite/Postgres)

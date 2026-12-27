@@ -4,13 +4,13 @@ from datetime import datetime
 
 # --- Base / Common ---
 class DecisionCreate(BaseModel):
-    title: str = Field(..., description="Short title of the decision")
+    title: str = Field(..., min_length=1, max_length=255, description="Short title of the decision")
     description: str = Field(..., description="Decision statement or query")
     objective: Optional[str] = Field(None, description="Primary goal or desired outcome")
     context: str = Field(..., description="Organizational context and background details")
     constraints: List[str] = Field(default_factory=list, description="Explicit boundaries and limitations")
-    budget: Optional[float] = Field(None, description="Financial budget ceiling")
-    timeline_months: Optional[int] = Field(None, description="Target timeline in months")
+    budget: Optional[float] = Field(None, ge=0, description="Financial budget ceiling")
+    timeline_months: Optional[int] = Field(None, ge=0, description="Target timeline in months")
     seed: Optional[int] = Field(42, description="Deterministic seed for simulation reproducibility")
 
 class DecisionResponse(BaseModel):
